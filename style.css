@@ -1,0 +1,32 @@
+/* ===================================================
+     STEP 1: Make the page look nice
+     =================================================== */
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #70c5ce; /* sky blue background */
+    font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+  }
+
+  h1 {
+    color: white;
+    text-shadow: 2px 2px 0px #333;
+  }
+
+  canvas {
+    background: #70c5ce;
+    border: 5px solid #333;
+    border-radius: 10px;
+    display: block;
+  }
+
+  #instructions {
+    color: white;
+    text-shadow: 1px 1px 0px #333;
+    margin-top: 10px;
+    font-size: 16px;
+  }
