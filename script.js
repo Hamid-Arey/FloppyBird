@@ -1,12 +1,3 @@
-/* =========================================================
-   FLAPPY BIRD - Written to be easy to teach step by step!
-   
-   Big Idea: A game is just a loop that:
-     1. Moves things (the bird falls, the pipes move left)
-     2. Checks for crashes (did the bird hit something?)
-     3. Draws everything on the screen
-   ...and it repeats this super fast, about 60 times a second!
-   ========================================================= */
 
 // STEP 2: Grab the canvas - this is our drawing paper
 const canvas = document.getElementById("gameCanvas");
