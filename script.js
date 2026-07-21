@@ -47,8 +47,8 @@ function drawBird() {
   ctx.rotate(angle);
 
   // Set width and height independently
-  let birdWidth = 40;   // <-- change this
-  let birdHeight = 30;  // <-- change this
+  let birdWidth = 80;   // <-- change this
+  let birdHeight = 60;  // <-- change this
 
   ctx.drawImage(birdImg, -birdWidth / 2, -birdHeight / 2, birdWidth, birdHeight);
 
