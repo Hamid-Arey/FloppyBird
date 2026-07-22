@@ -22,6 +22,10 @@ let bird = {
   flapPower: -8, // how much it jumps up when you flap
 };
 
+// Load your bird picture
+const birdImg = new Image();
+birdImg.src = "bird.png"; // <-- put your PNG's filename or path here
+
 // STEP 4: Set up the pipes (the obstacles)
 let pipes = [];
 let pipeWidth = 60;
@@ -34,26 +38,21 @@ let gameOver = false;
 let gameStarted = false;
 let frameCount = 0;
 
-// STEP 6: This function draws the bird as a simple yellow circle
+// STEP 6: This function draws the bird with the image we create
 function drawBird() {
-  ctx.fillStyle = "#FFD500"; // yellow
-  ctx.beginPath();
-  ctx.arc(bird.x, bird.y, bird.size, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.save();
+  ctx.translate(bird.x, bird.y);
 
-  // little eye so it looks cute
-  ctx.fillStyle = "black";
-  ctx.beginPath();
-  ctx.arc(bird.x + 7, bird.y - 5, 3, 0, Math.PI * 2);
-  ctx.fill();
+  let angle = Math.min(Math.max(bird.velocity / 10, -0.5), 0.5);
+  ctx.rotate(angle);
 
-  // little beak
-  ctx.fillStyle = "orange";
-  ctx.beginPath();
-  ctx.moveTo(bird.x + bird.size, bird.y);
-  ctx.lineTo(bird.x + bird.size + 10, bird.y - 3);
-  ctx.lineTo(bird.x + bird.size + 10, bird.y + 3);
-  ctx.fill();
+  // Set width and height independently
+  let birdWidth = 80;   // <-- change this
+  let birdHeight = 60;  // <-- change this
+
+  ctx.drawImage(birdImg, -birdWidth / 2, -birdHeight / 2, birdWidth, birdHeight);
+
+  ctx.restore();
 }
 
 // STEP 7: This function draws all the pipes (top and bottom)
